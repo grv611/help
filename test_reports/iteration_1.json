@@ -1,0 +1,35 @@
+{
+  "summary": "First-finish smoke test. Backend auth + scan endpoints all working. LLM (Gemini-3-flash) is actually functional and returning quality explanations (contrary to context note about 0 balance). Frontend login, URL scan, message scan, dashboard, solution accordion, logout, and unauth redirect all pass.",
+  "tested_scope": ["frontend", "backend", "auth", "integration"],
+  "passed": [
+    "POST /api/auth/login with admin creds returns JWT + user object",
+    "GET /api/auth/me with Bearer token returns user",
+    "POST /api/scan without auth returns 401",
+    "POST /api/scan url 'paypa1-secure-verify.tk' -> verdict=fraudulent, risk_score=100, rich indicators + LLM explanation",
+    "POST /api/scan url 'https://www.google.com' -> verdict=safe, risk_score=0",
+    "POST /api/scan message (urgent/OTP/bit.ly) -> verdict=fraudulent, indicators include URL shortener, OTP request, scam phrases",
+    "GET /api/stats returns {total:5, safe:1, suspicious:1, fraudulent:3}",
+    "GET /api/scans returns user's scan list",
+    "Frontend /login submits and redirects to /scan",
+    "Scanner tabs (url/message) switch and scan-result renders verdict-badge = FRAUDULENT",
+    "Dashboard /dashboard renders stat-total/safe/suspicious/fraudulent elements",
+    "Solution /solution renders section-01 and is clickable",
+    "logout-btn redirects to /login and clears session",
+    "Unauth visit to /scan redirects to /login"
+  ],
+  "failed": [
+    {
+      "area": "frontend/Dashboard",
+      "issue": "React hydration warning: <button data-testid='delete-0'> is nested inside <button data-testid='scan-row-0'>. Invalid HTML (button-in-button).",
+      "evidence": "Console error: 'In HTML, <button> cannot be a descendant of <button>. This will cause a hydration error.' at Dashboard.jsx line 137",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Optional cleanup: In Dashboard.jsx, refactor scan-row-0 outer <button> to a <div role='button'> (or move delete button outside the row button) to fix invalid button-in-button HTML nesting warning. Non-blocking for first finish."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "LLM key appears to be working — scans returned high-quality Gemini explanations, not just heuristic fallback. Heuristic engine still produced correct indicators independently."
+}
