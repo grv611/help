@@ -1,0 +1,96 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Terminal Aesthetic",
+  "typography": {
+    "heading_font": "Chivo",
+    "body_font": "JetBrains Mono",
+    "pairing_logic": "Chivo provides authoritative, dense impact for macro-headers, while JetBrains Mono ensures absolute legibility for threat indicators, scores, and technical logs. This reinforces the 'Security Operations Center' feel.",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+      "h3": "text-xl font-semibold",
+      "h4": "text-lg font-medium",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase text-white/50"
+    }
+  },
+  "colors": {
+    "background": "#050505",
+    "surface": "#0A0A0C",
+    "surface_glass": "bg-black/60 backdrop-blur-2xl",
+    "primary": "#FFFFFF",
+    "primary_foreground": "#000000",
+    "neutral_text": "#A1A1AA",
+    "borders": "#27272A",
+    "states": {
+      "safe": "#00E676",
+      "suspicious": "#FFC107",
+      "fraudulent": "#FF3333",
+      "informational": "#2979FF"
+    },
+    "rules": "Color is exclusively functional. 95% of the UI is monochrome (Black, White, Dark Grey). State colors (Red, Amber, Green) are reserved solely for threat verdicts, risk scores, and badges."
+  },
+  "layout_and_spacing": {
+    "philosophy": "The 'Control Room Grid'. High density, data correlation, zero wasted space. Expose the skeleton with visible borders.",
+    "grid_system": "Use gap-px with a base background of border-color (e.g., bg-white/10) to create perfect 1px grid lines between items. Grid items have bg-black.",
+    "container_padding": "p-4 md:p-8",
+    "border_radius": "rounded-none",
+    "cards": "Flat background, 1px subtle border border-white/10, no shadow. Hover: border-white/30."
+  },
+  "components": {
+    "buttons": "Square edges (rounded-none), high contrast (white bg, black text for primary). Hover: translate-y-[-1px] and shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)].",
+    "inputs": "Square edges, bg-black, border border-white/20, focus:border-white focus:ring-0. JetBrains Mono font for input text.",
+    "badges": "Square, stark backgrounds. Safe: bg-[#00E676]/10 text-[#00E676] border border-[#00E676]/30. Fraud: bg-[#FF3333]/10 text-[#FF3333] border border-[#FF3333]/30.",
+    "tabs": "Shadcn Tabs, customized to have a bottom-border active state rather than a rounded pill, keeping the terminal aesthetic."
+  },
+  "pages_and_features": {
+    "auth_landing": "Stark split-screen. Left: 'Terminal' aesthetic abstract data stream or high-contrast typography. Right: Minimalist, zero-distraction login form. No soft gradients.",
+    "scanner_tool": "The core operational center. Input area must look like a command-line interface or intelligence query box. Real-time scanning should use a typing effect or raw terminal log output for the 'AI explanation'.",
+    "analysis_results": "Bento grid layout. Huge typography for Risk Score (text-6xl+). Color-coded verdict badge. A dedicated 'Threat Indicators' list with monospace fonts and precise 1px borders.",
+    "dashboard": "Dense table view for history using Shadcn Tables. No card wrappers, just a raw data grid. Metrics at the top in a 3-col grid with stark borders.",
+    "educational_tips": "Minimalist accordion or terminal-style 'man pages' for reading about cyber awareness."
+  },
+  "motion_and_interaction": {
+    "hover": "Instant, sharp transitions. Change border colors from white/10 to white. No soft scales.",
+    "loading": "Terminal-style ASCII loaders or rapid text cycling (e.g., 'ANALYZING_HEADERS...', 'DECRYPTING_PAYLOAD...') instead of standard spinning circles.",
+    "scrolling": "Lenis smooth scrolling for momentum."
+  },
+  "media_and_assets": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "installation": "yarn add @phosphor-icons/react",
+      "style": "rendered at 16px or 20px, strict, minimal."
+    },
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.pexels.com/photos/5380618/pexels-photo-5380618.jpeg",
+        "description": "Dark screen displaying cybersecurity data in green tones, heavily dimmed to 10% opacity."
+      },
+      {
+        "category": "auth_visual",
+        "url": "https://images.unsplash.com/photo-1563206767-5b18f218e8de",
+        "description": "Flat screen monitor with terminal output, reinforcing the SOC vibe."
+      },
+      {
+        "category": "educational_banner",
+        "url": "https://images.pexels.com/photos/9951077/pexels-photo-9951077.jpeg",
+        "description": "Vibrant terminal numbers/data streams to accompany cyber awareness tips."
+      }
+    ],
+    "illustration_style": "Data visualization (D3/Recharts), terminal logs, ascii art. No human illustrations or friendly vectors."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Strict adherence to APCA. Use Text Shadow over any visual backgrounds. Ensure state colors (red, amber, green) have enough contrast against dark background.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute (e.g., data-testid='scan-submit-button', data-testid='tab-url')."
+  },
+  "instructions_to_main_agent": [
+    "The codebase uses .js files, NOT .tsx files. Write all React components in standard .jsx/.js format.",
+    "Do not use generic Shadcn rounded styling. Force everything to rounded-none for the terminal/intelligence-report aesthetic.",
+    "Implement the background as extremely dark #050505.",
+    "For the Scanner Tool 'AI Explanation', use a typewriter effect to simulate terminal output generation.",
+    "Use JetBrains Mono for all data grids, risk scores, and URLs/Emails being analyzed.",
+    "Never use pure transparent backgrounds for the sticky header; use backdrop-blur with a 1px bottom border.",
+    "Use gap-px combined with a border-color background (e.g. bg-white/10) to create perfect 1px grid lines between dashboard metric blocks."
+  ]
+}
