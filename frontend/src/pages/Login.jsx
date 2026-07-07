@@ -36,7 +36,7 @@ export default function Login() {
         />
         <div className="relative z-10 flex items-center gap-2">
           <ShieldCheck size={28} weight="duotone" />
-          <span className="mono font-bold tracking-[0.2em]">SENTINEL_</span>
+          <span className="mono font-bold tracking-[0.2em]">CYBERHELP_</span>
         </div>
         <div className="relative z-10 mono text-xs leading-loose text-white/60 max-w-md">
           <div className="text-white/40">&gt; boot_seq: 0x01A9</div>
@@ -46,7 +46,7 @@ export default function Login() {
           <div className="text-white/40">&gt; awaiting_operator<span className="cursor"></span></div>
         </div>
         <div className="relative z-10 mono text-[10px] tracking-[0.3em] text-white/30">
-          //  EARLY-DETECTION SYSTEM FOR PHISHING, FRAUD & IDENTITY THEFT
+          //  CYBERHELP · YOUR FIRST LINE OF DEFENSE AGAINST ONLINE FRAUD
         </div>
       </div>
 

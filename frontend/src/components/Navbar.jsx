@@ -24,7 +24,7 @@ export default function Navbar() {
       <div className="max-w-[1400px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         <Link to="/" data-testid="brand-link" className="flex items-center gap-2">
           <ShieldCheck size={22} weight="duotone" className="text-white" />
-          <span className="mono font-bold tracking-[0.15em] text-sm">SENTINEL_</span>
+          <span className="mono font-bold tracking-[0.15em] text-sm">CYBERHELP_</span>
           <span className="mono text-white/40 text-[10px] tracking-[0.2em] hidden sm:inline">FRAUD.INTEL</span>
         </Link>
 
