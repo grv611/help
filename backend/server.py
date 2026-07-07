@@ -20,8 +20,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, EmailStr
 from motor.motor_asyncio import AsyncIOMotorClient
 
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+import google.generativeai as genai
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 
+_gemini_model = genai.GenerativeModel("gemini-2.5-flash")
 
 # ---------- Config ----------
 mongo_url = os.environ["MONGO_URL"]
@@ -236,41 +238,29 @@ def analyze_text_heuristics(text: str) -> tuple[list[str], int]:
 # ---------- LLM Analysis ----------
 async def llm_analyze(scan_type: str, content: str, heuristic_signals: list[str], heuristic_score: int) -> dict:
     system_msg = (
-        "You are a senior cybersecurity threat analyst. Your job is to detect phishing, scams, "
-        "and identity theft in user-provided URLs, SMS/messages, or emails. "
-        "Always respond ONLY with valid minified JSON matching this schema: "
-        '{"verdict": "safe" | "suspicious" | "fraudulent", '
-        '"risk_score": <integer 0-100>, '
-        '"indicators": [<short strings>], '
-        '"explanation": "<2-3 sentence plain-English explanation for a non-technical user>"}. '
+        "You are a senior cybersecurity threat analyst. Detect phishing, scams, "
+        "and identity theft in user-provided content. Respond ONLY with valid "
+        'minified JSON: {"verdict":"safe|suspicious|fraudulent","risk_score":0-100,'
+        '"indicators":[<short strings>],"explanation":"<2-3 sentences for a non-technical user>"}. '
         "No markdown, no code fences, no extra prose."
     )
+    prompt = f"""{system_msg}
 
-    prompt = f"""Analyze the following {scan_type.upper()} content for fraud, phishing, or identity theft risk.
-
-CONTENT:
+Analyze this {scan_type.upper()} content:
 \"\"\"
 {content[:6000]}
 \"\"\"
 
-RULE-BASED SIGNALS ALREADY DETECTED (score {heuristic_score}/100):
+Rule-based signals already detected (score {heuristic_score}/100):
 {json.dumps(heuristic_signals) if heuristic_signals else "None"}
 
-Consider these signals but form your own independent judgment. Output ONLY the JSON object described in the system message."""
-
-    chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
-        session_id=f"scan-{uuid.uuid4()}",
-        system_message=system_msg,
-    ).with_model("gemini", "gemini-3-flash-preview")
+Output ONLY the JSON object."""
 
     try:
-        response = await chat.send_message(UserMessage(text=prompt))
-        raw = response.strip() if isinstance(response, str) else str(response).strip()
-        # Strip code fences if present
+        resp = await _gemini_model.generate_content_async(prompt)
+        raw = (resp.text or "").strip()
         raw = re.sub(r"^```(?:json)?\s*", "", raw)
         raw = re.sub(r"\s*```$", "", raw)
-        # Grab first JSON object
         match = re.search(r"\{.*\}", raw, re.DOTALL)
         if match:
             raw = match.group(0)
@@ -285,8 +275,7 @@ Consider these signals but form your own independent judgment. Output ONLY the J
             "explanation": data.get("explanation", "Analysis completed."),
         }
     except Exception as e:
-        logger.error(f"LLM analysis failed: {e}")
-        # Fallback to heuristic-only decision
+        print(f"[LLM ERROR] {type(e).__name__}: {e}", flush=True)   # ← this will now be visible in your uvicorn terminal
         if heuristic_score >= 60:
             verdict = "fraudulent"
         elif heuristic_score >= 30:
@@ -299,6 +288,7 @@ Consider these signals but form your own independent judgment. Output ONLY the J
             "indicators": heuristic_signals[:5],
             "explanation": f"AI analysis unavailable; verdict based on {len(heuristic_signals)} rule-based signals. Score: {heuristic_score}/100.",
         }
+
 
 
 # ---------- Auth Endpoints ----------
