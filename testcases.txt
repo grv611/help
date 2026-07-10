@@ -1,0 +1,305 @@
+Here's a comprehensive set of test cases you can use to demo CyberHelp at the hackathon. I've organized them by input type and expected verdict, so you can showcase the full range of the detection engine.
+
+🔗 URL Test Cases
+🔴 FRAUDULENT (should score 85–100)
+1. Brand impersonation with typosquatting
+
+http://paypa1-secure-verify.tk/login?u=urgent
+Triggers: typosquatting, .tk TLD, HTTP, sensitive path
+
+2. Homograph/Cyrillic attack
+
+http://аpple-support.com/verify-account
+(The 'а' is Cyrillic, not Latin)
+
+3. IP-address login page
+
+http://185.220.101.42/wp-admin/login.php
+Triggers: IP-based host, sensitive path
+
+4. Bank impersonation on suspicious TLD
+
+http://hdfc-netbanking-secure.xyz/customer/login
+Triggers: brand impersonation, .xyz TLD, HTTP, login path
+
+5. URL with @ obfuscation
+
+http://google.com@malicious-phishing-site.top/steal
+Triggers: @ redirect, .top TLD, HTTP
+
+6. Shortened link to unknown destination
+
+http://bit.ly/urgent-tax-refund-2026
+Triggers: URL shortener, HTTP
+
+7. Long deceptive subdomain
+
+http://secure.login.verify.account.microsoft-support-team.gq/reset
+Triggers: excessive subdomains, .gq TLD, brand impersonation, HTTP
+
+🟡 SUSPICIOUS (should score 40–84)
+8. Legit-looking but on cheap TLD
+
+https://free-crypto-airdrop.click/claim
+Triggers: suspicious TLD (.click), crypto keyword
+
+9. HTTP on non-branded domain
+
+http://cheap-electronics-store.info/checkout
+Triggers: HTTP, .info TLD
+
+10. Slightly-off shortener
+
+https://cutt.ly/kyc-update
+Triggers: shortener
+
+🟢 SAFE (should score 0–39)
+11. Legitimate secure site
+
+https://www.google.com
+12. GitHub
+
+https://github.com/features/copilot
+13. Wikipedia
+
+https://en.wikipedia.org/wiki/Phishing
+14. Official bank site
+
+https://www.hdfcbank.com/personal/pay/cards
+15. HTTPS documentation
+
+https://docs.python.org/3/library/asyncio.html
+💬 Message / SMS Test Cases
+🔴 FRAUDULENT
+1. Classic Indian bank KYC scam
+
+URGENT! Dear Customer, your HDFC bank account will be BLOCKED within 24 hours if KYC is not updated. Complete now: http://bit.ly/hdfc-kyc-update or call +91-9999888877. Share your OTP with our executive to secure your account. — HDFC Team
+Triggers: urgency, brand impersonation, credential request (OTP), shortener, phone number
+
+2. Lottery / prize scam
+
+CONGRATULATIONS!!! You have WON $1,000,000 USD in the Microsoft International Lottery! Claim your prize NOW by sending your Full Name, Address, Bank Account Number and SSN to claim@ms-lottery-official.top before 24 hours.
+Triggers: prize scam, credential request (SSN, account #), urgency, suspicious TLD
+
+3. Crypto investment scam
+
+Hi! I'm Elon. Send 0.5 BTC to wallet address 1A2b3C4d5E6f7G8h9I0j and I'll DOUBLE it back to you within 24 hours! Limited time offer. Wallet: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+Triggers: crypto/wire request, wallet address, urgency, celebrity impersonation
+
+4. Fake delivery notification
+
+[FedEx] Your package #FX8827361 is on hold due to unpaid customs fee of $2.99. Complete payment here: http://fedex-delivery-hold.click/pay or your parcel will be returned.
+Triggers: brand impersonation, payment request, .click TLD
+
+5. Job scam
+
+Congratulations! You are shortlisted for a work-from-home position at Amazon paying ₹35,000/week. To confirm, send your Aadhaar number, PAN and OTP received on your phone to hr@amaz0n-careers.info
+Triggers: credential request (Aadhaar, PAN, OTP), brand impersonation, unrealistic offer
+
+6. Emergency family scam
+
+Mom it's me, I lost my phone. This is my new number. Please transfer ₹15,000 to this UPI ID urgently: newphone@paytm. I'll explain later, please don't call the old number.
+Triggers: urgency, wire request, emotional manipulation
+
+7. Tax refund phish
+
+Income Tax Department: You are eligible for a refund of ₹28,450. Click here to claim within 24 hours: http://incometax-refund-gov.top/verify. Enter your PAN, DOB and bank details.
+Triggers: government impersonation, credential request, suspicious TLD, urgency
+
+🟡 SUSPICIOUS
+8. Vague marketing spam
+
+Hi! Your subscription expires soon. Renew today for 50% off: http://renew-offer.info/limited
+Triggers: urgency-lite, .info TLD, embedded URL
+
+9. Unknown-sender OTP fishing
+
+Your verification code is 483920. Please share this code with our support team to verify your identity.
+Triggers: OTP + credential request pattern
+
+10. Suspicious survey
+
+Complete this 30-second survey and get a FREE iPhone 15! Just enter your name, phone and card details for shipping: http://free-iphone-survey.click
+Triggers: unrealistic offer, credential request, suspicious TLD
+
+🟢 SAFE
+11. Legitimate 2FA code
+
+Your Google verification code is 928374. Do not share this code with anyone. This code will expire in 5 minutes.
+(Legitimate 2FA — no credential request, no urgency-scam pattern)
+
+12. Real delivery update
+
+Hi Gourav, your Amazon order #ORD-8827 has been shipped and will arrive on Tuesday. Track: https://www.amazon.in/orders
+13. Family message
+
+Hey, are we still on for dinner at 7pm? Let me know if you want me to pick anything up on the way.
+14. Work notification
+
+Reminder: Team standup at 10am tomorrow in the main conference room. Agenda attached.
+15. Meeting confirmation
+
+Your appointment with Dr. Sharma is confirmed for Jan 15, 2026 at 3:00 PM. Reply YES to confirm or call 011-24567890 to reschedule.
+📧 Full Email Test Cases
+🔴 FRAUDULENT
+1. Fake Amazon security alert
+
+From: security@amaz0n-support.help
+Reply-To: support@random-mailbox.ru
+Subject: Your order #A2837 has been cancelled — action required
+
+Dear Customer,
+
+We detected unusual activity on your Amazon account. Click https://amaz0n-support.help/verify to reconfirm your card details within 24 hours or your account will be permanently locked.
+
+Sincerely,
+Amazon Security Team
+2. Fake Microsoft 365 password reset
+
+From: no-reply@microsoft-verify.top
+Subject: Your Microsoft password expires today
+
+Your Microsoft 365 password expires in 3 hours. To continue accessing your email and files, please verify your current password here:
+
+https://microsoft-verify.top/reset-now
+
+Failure to verify will result in account termination.
+
+Microsoft Support Team
+3. CEO fraud / wire transfer
+
+From: ceo@companyy-corp.com
+Subject: Urgent wire transfer needed
+
+Hi,
+
+I'm stuck in a client meeting and cannot use my normal phone. I need you to process a wire transfer of $47,500 to our new vendor immediately. Send me the confirmation once done.
+
+Vendor details:
+Account Name: Global Consulting LLC
+Account Number: 8827361902
+Routing: 021000021
+Bank: Chase
+
+Do this ASAP. I'll explain everything later.
+
+Thanks,
+CEO
+Sent from my iPhone
+4. Fake bank notification
+
+From: alerts@sbi-netbanking-secure.info
+Subject: SBI: Your account will be suspended
+
+Dear Valued Customer,
+
+Due to non-KYC compliance, your SBI account 5893XXXX8827 will be suspended within 24 hours. To prevent this, please verify your details immediately:
+
+https://sbi-netbanking-secure.info/kyc-verification
+
+You will need:
+- Debit card number
+- CVV
+- OTP received on your registered mobile
+- Aadhaar number
+
+State Bank of India
+Customer Care
+5. Fake job offer
+
+From: hr@google-careers-2026.xyz
+Subject: You're hired! Google offer letter — action required
+
+Congratulations Gourav!
+
+You have been selected for the Software Engineer role at Google India with a package of ₹42 LPA. To proceed, please pay a refundable security deposit of ₹15,000 to confirm your acceptance:
+
+UPI: googlehr@paytm
+Or wire to Account: 8827361902 (IFSC: HDFC0000123)
+
+Send screenshot of payment along with your Aadhaar, PAN and passport photo to this email within 24 hours.
+
+Regards,
+HR Team, Google India
+🟡 SUSPICIOUS
+6. Aggressive marketing email
+
+From: deals@shopping-mega-offers.info
+Subject: LAST CHANCE — 90% OFF everything!!!
+
+Hurry! Only 6 hours left to grab these unbelievable deals. Click now before they're gone:
+
+http://shopping-mega-offers.info/flash-sale
+
+Free shipping on orders over ₹500. No returns, no refunds.
+7. Newsletter with tracking
+
+From: newsletter@promo-emails-daily.click
+Subject: Special offer just for you, Gourav
+
+Hi Gourav,
+
+We noticed you haven't logged in to our platform in a while. Come back and enjoy 20% off your next purchase!
+
+Redeem here: http://promo-emails-daily.click/coupon/XYZ123
+🟢 SAFE
+8. Legitimate GitHub notification
+
+From: notifications@github.com
+Subject: [emergent/cyberhelp] Pull request #42 merged
+
+Hi Gourav,
+
+Your pull request #42 "Add Gemini 2.5 Flash support" has been merged into main by @maintainer.
+
+View the change: https://github.com/emergent/cyberhelp/pull/42
+
+You can unsubscribe from these notifications in your account settings.
+
+The GitHub Team
+9. Legitimate calendar invite
+
+From: calendar-notification@google.com
+Subject: Invitation: Hackathon Demo Prep @ Wed Jan 8, 2026 4pm - 5pm (IST)
+
+You have been invited to the following event:
+
+Hackathon Demo Prep
+When: Wednesday, January 8, 2026 4:00 PM – 5:00 PM (IST)
+Where: Google Meet
+Organizer: teammate@company.com
+
+View on Google Calendar: https://calendar.google.com/event?eid=xxx
+10. Real bank statement notification
+
+From: statements@hdfcbank.net
+Subject: Your monthly statement is ready
+
+Dear Gourav,
+
+Your HDFC Bank credit card statement for December 2025 is now available in NetBanking. Log in at https://www.hdfcbank.com to view.
+
+Total due: ₹8,247.00
+Due date: Jan 15, 2026
+
+To ensure security, we will never ask you to share your OTP, CVV or password over email or phone.
+
+HDFC Bank
+🎯 Demo strategy for judges
+Run these 3 back-to-back for maximum impact:
+
+The scary one → paste the HDFC KYC SMS (Fraud #1 in messages). Judges will recognize it instantly — everyone in India has received something like this. Watch the risk score climb to 90+.
+
+The tricky one → paste the Cyrillic URL http://аpple-support.com/verify-account. Show that both eyes AND heuristics can miss this, but the LLM catches "homograph attack" in the explanation. This proves the AI actually reasons.
+
+The safe one → paste https://www.google.com. Show the system doesn't cry wolf — verdict SAFE, low score, clean UI. This is critical: judges care about false positive rates.
+
+✅ Bonus — sanity check the whole flow
+After all your test cases, go to /dashboard:
+
+Total scans count should match how many you ran
+Verdict breakdown should show a healthy mix
+Filter by "fraudulent" — should show all your scam tests
+Search for "HDFC" — should filter to your bank-scam SMS
+Click any row → detail drawer opens with full analysis
+Delete a row → verify it disappears + stats update
